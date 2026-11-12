@@ -297,6 +297,70 @@ footer p{font-size:11px;color:rgba(255,255,255,.3);line-height:1.6}
   </div>
 </div>
 
+<!-- CUENTA REGRESIVA: APERTURA OCT 2027 -->
+<section id="countdown" class="reveal" style="padding:0">
+  <style>
+    .cd-band{background:linear-gradient(135deg,#0e1a12 0%,#1a2e1e 55%,#0e1a12 100%);border-top:3px solid #b8922a;border-bottom:3px solid #b8922a;padding:2.5rem 1.25rem 2rem;text-align:center;color:#fff}
+    .cd-kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#d4af5a;margin-bottom:.5rem}
+    .cd-title{font-family:'Playfair Display',serif;font-size:clamp(26px,6vw,36px);line-height:1.15;color:#fff;margin-bottom:.35rem}
+    .cd-title em{color:#d4af5a;font-style:italic}
+    .cd-sub{font-size:14px;color:rgba(255,255,255,.82);max-width:520px;margin:0 auto 1.5rem;line-height:1.55}
+    .cd-grid{display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap;margin-bottom:1.5rem}
+    .cd-cell{background:rgba(255,255,255,.06);border:1px solid rgba(184,146,42,.55);border-radius:14px;min-width:74px;padding:.85rem .5rem .7rem}
+    .cd-num{font-family:'Playfair Display',serif;font-size:clamp(30px,8vw,44px);line-height:1;color:#d4af5a}
+    .cd-lab{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-top:.3rem}
+    .cd-note{font-size:12px;color:rgba(255,255,255,.6);margin-bottom:1.25rem}
+    .cd-cta{display:inline-block;background:#b8922a;color:#fff;border:none;padding:14px 26px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:.02em;text-decoration:none}
+    .cd-cta:hover{background:#d4af5a}
+  </style>
+  <div class="cd-band">
+    <div class="cd-kicker">Apertura proyectada · Octubre 2027</div>
+    <h2 class="cd-title serif">El parque abre en <em>octubre de 2027</em></h2>
+    <p class="cd-sub">Las participaciones son una etapa previa a la apertura. Cuando el parque abra, se cierra la venta de participaciones. Esta oportunidad termina con la apertura, sin previo aviso.</p>
+    <div class="cd-grid">
+      <div class="cd-cell"><div class="cd-num" id="cd-m">–</div><div class="cd-lab">Meses</div></div>
+      <div class="cd-cell"><div class="cd-num" id="cd-d">–</div><div class="cd-lab">Días</div></div>
+      <div class="cd-cell"><div class="cd-num" id="cd-h">–</div><div class="cd-lab">Horas</div></div>
+      <div class="cd-cell"><div class="cd-num" id="cd-mi">–</div><div class="cd-lab">Min</div></div>
+      <div class="cd-cell"><div class="cd-num" id="cd-s">–</div><div class="cd-lab">Seg</div></div>
+    </div>
+    <p class="cd-note">Apertura: octubre de 2027. La fecha exacta se confirmará.</p>
+    <a class="cd-cta" href="https://wa.me/526691393136?text=Hola%20Cristobal%20Rafael%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20participaciones%20de%20TORAM%20antes%20de%20la%20apertura." target="_blank" rel="noopener">Quiero información antes de la apertura</a>
+  </div>
+  <script>
+    (function(){
+      var target = new Date('2027-10-01T00:00:00-07:00').getTime();
+      function pad(n){ return String(n).padStart(2,'0'); }
+      function tick(){
+        var now = Date.now();
+        var diff = target - now;
+        if(diff <= 0){
+          document.getElementById('cd-m').textContent = '0';
+          document.getElementById('cd-d').textContent = '0';
+          document.getElementById('cd-h').textContent = '0';
+          document.getElementById('cd-mi').textContent = '0';
+          document.getElementById('cd-s').textContent = '0';
+          return;
+        }
+        var totalDays = Math.floor(diff / 86400000);
+        var months = Math.floor(totalDays / 30.44);
+        var days = totalDays - Math.floor(months * 30.44);
+        var rem = diff % 86400000;
+        var hours = Math.floor(rem / 3600000);
+        var mins = Math.floor((rem % 3600000) / 60000);
+        var secs = Math.floor((rem % 60000) / 1000);
+        document.getElementById('cd-m').textContent = months;
+        document.getElementById('cd-d').textContent = days;
+        document.getElementById('cd-h').textContent = pad(hours);
+        document.getElementById('cd-mi').textContent = pad(mins);
+        document.getElementById('cd-s').textContent = pad(secs);
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</section>
+
 <!-- VIDEO OFICIAL -->
 <section id="video" class="reveal" style="padding-top:2rem;padding-bottom:1.5rem">
   <div class="section-eyebrow">Video oficial</div>
