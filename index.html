@@ -25,7 +25,7 @@
 ]}]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
@@ -39,21 +39,21 @@
   --text:#1a2518;
   --muted:#5a6b5a;
   --border:#d4ddd0;
-  --bg:#f8faf6;
+  --bg:#F7F2EA;
+  --paper-card:#FDFBF6;
   --white:#ffffff;
 }
 
 html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
 
 /* ── TYPOGRAPHY ── */
-.serif{font-family:'Playfair Display',serif}
+.serif{font-family:'Cormorant Garamond',serif}
 
 /* ── NAV ── */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(14,26,18,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
 .nav-inner{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 1.25rem;height:54px}
-.nav-logo{font-family:'Playfair Display',serif;font-size:20px;color:#fff;letter-spacing:.04em}
-.nav-logo span{color:var(--gold)}
+.nav-logo-img{height:26px;width:auto;display:block}
 .nav-links{display:flex;gap:4px}
 .nav-link{font-size:11px;color:rgba(255,255,255,.6);padding:5px 10px;border-radius:20px;cursor:pointer;transition:all .2s;letter-spacing:.04em;text-transform:uppercase;border:none;background:none}
 .nav-link:hover,.nav-link.active{color:#fff;background:rgba(255,255,255,.1)}
@@ -68,17 +68,17 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(14,26,18,.92
 .hero-pattern{position:absolute;inset:0;opacity:.04;background-image:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,.5) 39px,rgba(255,255,255,.5) 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(255,255,255,.5) 39px,rgba(255,255,255,.5) 40px)}
 .hero-content{position:relative;z-index:1;max-width:520px;margin:0 auto;width:100%}
 .hero-eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;opacity:0;animation:fadeUp .8s .2s forwards}
-.hero-title{font-family:'Playfair Display',serif;font-size:clamp(36px,9vw,52px);line-height:1.1;color:#fff;margin-bottom:1rem;opacity:0;animation:fadeUp .8s .35s forwards}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,9vw,52px);line-height:1.1;color:#fff;margin-bottom:1rem;opacity:0;animation:fadeUp .8s .35s forwards}
 .hero-title em{color:var(--gold);font-style:normal}
 .hero-sub{font-size:15px;color:rgba(255,255,255,.65);line-height:1.65;margin-bottom:2rem;max-width:400px;opacity:0;animation:fadeUp .8s .5s forwards}
 .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:2rem;opacity:0;animation:fadeUp .8s .65s forwards}
 .hs{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:14px 16px}
-.hs-n{font-family:'Playfair Display',serif;font-size:24px;color:#fff;line-height:1}
+.hs-n{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-size:24px;color:#fff;line-height:1}
 .hs-l{font-size:11px;color:rgba(255,255,255,.5);margin-top:4px;letter-spacing:.03em}
 .hero-cta{display:flex;gap:10px;opacity:0;animation:fadeUp .8s .8s forwards;flex-wrap:wrap}
-.btn-primary{background:var(--gold);color:#fff;border:none;padding:14px 24px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;letter-spacing:.02em}
+.btn-primary{background:var(--gold);color:#fff;border:none;padding:14px 24px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;font-family:'IBM Plex Sans',sans-serif;letter-spacing:.02em}
 .btn-primary:hover{background:#a07820;transform:translateY(-1px)}
-.btn-secondary{background:transparent;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.2);padding:14px 24px;border-radius:10px;font-size:14px;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.btn-secondary{background:transparent;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.2);padding:14px 24px;border-radius:10px;font-size:14px;cursor:pointer;transition:all .2s;font-family:'IBM Plex Sans',sans-serif}
 .btn-secondary:hover{background:rgba(255,255,255,.08);color:#fff}
 .scroll-hint{position:absolute;bottom:1.5rem;right:1.5rem;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.4}
 .scroll-hint span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#fff;writing-mode:vertical-rl}
@@ -86,13 +86,13 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(14,26,18,.92
 
 .advisor-badge{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(184,146,42,.55);border-radius:20px;padding:5px 12px;margin-bottom:1rem}
 .map-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.25rem}
-.map-filter{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--white);color:var(--muted)}
+.map-filter{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--paper-card);color:var(--muted)}
 .map-filter.todo{background:var(--green);border-color:var(--green);color:#fff}
 .map-card{background:var(--dark);border-radius:16px;padding:1.5rem;text-align:center}
 .map-card p{color:rgba(255,255,255,.65);font-size:14px;line-height:1.65;margin-bottom:1.25rem}
 .btn-map{display:inline-block;background:var(--gold);color:#fff;padding:14px 24px;border-radius:10px;font-size:14px;font-weight:500;text-decoration:none;transition:all .2s}
 .btn-map:hover{background:#a07820;transform:translateY(-1px)}
-.map-filter{cursor:pointer;font-family:'DM Sans',sans-serif}
+.map-filter{cursor:pointer;font-family:'IBM Plex Sans',sans-serif}
 .map-filter .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
 .map-filter.active{background:var(--green);border-color:var(--green);color:#fff}
 .map-view{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.15);margin-bottom:.75rem;background:var(--dark);aspect-ratio:16/9;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -104,11 +104,11 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(14,26,18,.92
 .map-pin:hover,.map-pin:focus-visible{box-shadow:0 0 0 3px rgba(184,146,42,.6),0 2px 8px rgba(0,0,0,.45);outline:none}
 .map-pin.hidden{display:none}
 .map-controls{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px;z-index:4}
-.map-controls button{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(14,26,18,.88);color:#fff;font-size:20px;line-height:1;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.map-controls button{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(14,26,18,.88);color:#fff;font-size:20px;line-height:1;cursor:pointer;font-family:'IBM Plex Sans',sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .map-controls button:hover{background:var(--green)}
 .map-controls button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.map-popup{position:absolute;z-index:5;width:min(260px,78%);max-height:calc(100% - 16px);overflow:auto;background:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.35);padding:14px 16px;text-align:left}
-.map-popup h3{font-family:'Playfair Display',serif;font-size:17px;color:var(--dark);line-height:1.25;margin-bottom:4px;padding-right:22px}
+.map-popup{position:absolute;z-index:5;width:min(260px,78%);max-height:calc(100% - 16px);overflow:auto;background:#FDFBF6;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.35);padding:14px 16px;text-align:left}
+.map-popup h3{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--dark);line-height:1.25;margin-bottom:4px;padding-right:22px}
 .map-popup .map-pop-cat{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .map-popup .map-pop-cat .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 .map-popup p{font-size:13px;color:var(--muted);line-height:1.55;margin:0}
@@ -139,11 +139,11 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(14,26,18,.92
 /* ── SECTIONS ── */
 section{max-width:520px;margin:0 auto;padding:3rem 1.25rem}
 .section-eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--green-mid);margin-bottom:.75rem;font-weight:500}
-.section-title{font-family:'Playfair Display',serif;font-size:clamp(26px,6vw,34px);line-height:1.2;color:var(--dark);margin-bottom:.75rem}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,6vw,34px);line-height:1.2;color:var(--dark);margin-bottom:.75rem}
 .section-body{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:1.75rem}
 
 /* ── CARDS ── */
-.card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.25rem;margin-bottom:.75rem;transition:border-color .2s}
+.card{background:var(--paper-card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;margin-bottom:.75rem;transition:border-color .2s}
 .card:hover{border-color:var(--green-mid)}
 .card-head{display:flex;align-items:center;gap:12px;margin-bottom:.6rem}
 .card-icon{width:40px;height:40px;border-radius:10px;background:var(--green-pale);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
@@ -159,31 +159,37 @@ section{max-width:520px;margin:0 auto;padding:3rem 1.25rem}
 .full-divider-inner{max-width:520px;margin:0 auto}
 
 /* ── ROI ── */
-.roi-hero{background:linear-gradient(135deg,var(--green) 0%,#0e3d1e 100%);border-radius:16px;padding:1.5rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.roi-hero{background:linear-gradient(135deg,var(--green) 0%,#0e3d1e 100%);border:1px solid rgba(184,146,42,.55);border-radius:16px;padding:1.5rem;margin-bottom:1rem;position:relative;overflow:hidden}
 .roi-hero::after{content:'';position:absolute;top:-30px;right:-30px;width:140px;height:140px;background:rgba(255,255,255,.04);border-radius:50%}
 .roi-label{font-size:12px;color:rgba(255,255,255,.65);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.4rem}
-.roi-num{font-family:'Playfair Display',serif;font-size:40px;color:#fff;line-height:1}
+.roi-num{font-family:'Cormorant Garamond',serif;font-size:40px;color:#fff;line-height:1}
 .roi-sub{font-size:13px;color:rgba(255,255,255,.6);margin-top:.35rem}
 .slider-section{margin:1.25rem 0}
 .slider-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
 .slider-label{font-size:13px;color:var(--muted)}
-.slider-val{font-size:16px;font-weight:500;color:var(--green)}
+.slider-val{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-size:16px;font-weight:500;color:var(--green)}
 input[type=range]{width:100%;height:4px;-webkit-appearance:none;appearance:none;background:var(--green-light);border-radius:2px;outline:none;cursor:pointer}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--green);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.2);cursor:pointer}
 .inv-total{font-size:13px;color:var(--muted);margin-top:.5rem}
-.inv-total strong{color:var(--text)}
-.roi-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:1.25rem}
-.roi-cell{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
-.roi-cell.featured{border-color:var(--green);background:var(--green-pale)}
-.roi-year{font-size:11px;color:var(--muted);margin-bottom:4px;letter-spacing:.04em}
+.inv-total strong{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;color:var(--text)}
+.roi-grid{display:block;margin-top:1.25rem}
+.roi-cell{display:flex;align-items:baseline;gap:12px;background:var(--paper-card);border-bottom:1px solid var(--border);padding:12px 4px}
+.roi-cell.featured{background:var(--green-pale);border-bottom:2px solid var(--gold)}
+.roi-year{font-size:11px;color:var(--muted);letter-spacing:.04em;flex:1}
 .roi-year.f{color:var(--green)}
-.roi-val{font-size:15px;font-weight:500;color:var(--dark)}
-.roi-pct{font-size:11px;color:var(--muted);margin-top:2px}
+.roi-val{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-size:15px;font-weight:500;color:var(--dark)}
+.roi-pct{font-size:11px;color:var(--muted)}
 .roi-note{background:var(--gold-light);border:1px solid #e8d4a0;border-radius:10px;padding:.85rem 1rem;font-size:12px;color:#6a4e10;line-height:1.55;margin-top:1rem}
+.retorno-wrap{overflow-x:auto;margin-top:1rem}
+.retorno-table{width:100%;border-collapse:collapse;font-size:12px;min-width:480px;background:var(--paper-card)}
+.retorno-table th{background:var(--green);color:#fff;text-align:right;padding:8px 10px;font-size:10px;letter-spacing:.04em;font-weight:500}
+.retorno-table th:first-child,.retorno-table td:first-child{text-align:left}
+.retorno-table td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--border);font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;color:var(--text)}
+.retorno-table tr:last-child td{font-weight:600;color:var(--green)}
 
 /* ── ACTIVIDADES ── */
 .act-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.act-item{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:12px 8px;text-align:center;transition:all .2s}
+.act-item{background:var(--paper-card);border:1px solid var(--border);border-radius:10px;padding:12px 8px;text-align:center;transition:all .2s}
 .act-item:hover{border-color:var(--green-mid);transform:translateY(-2px)}
 .act-emoji{font-size:24px;margin-bottom:5px}
 .act-label{font-size:11px;color:var(--muted);line-height:1.3}
@@ -191,7 +197,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 /* ── PROCESO ── */
 .step-row{display:flex;gap:14px;align-items:flex-start;padding:1.1rem 0}
 .step-row+.step-row{border-top:1px solid var(--border)}
-.step-num{width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-family:'Playfair Display',serif}
+.step-num{width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-family:'Cormorant Garamond',serif}
 .step-t{font-size:14px;font-weight:500;color:var(--dark);margin-bottom:3px}
 .step-d{font-size:13px;color:var(--muted);line-height:1.55}
 
@@ -206,7 +212,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 
 /* ── LEGAL BADGES ── */
 .legal-grid{display:grid;grid-template-columns:1fr;gap:.65rem}
-.legal-row{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:.9rem 1rem;display:flex;gap:12px;align-items:flex-start}
+.legal-row{background:var(--paper-card);border:1px solid var(--border);border-radius:12px;padding:.9rem 1rem;display:flex;gap:12px;align-items:flex-start}
 .legal-icon{font-size:20px;flex-shrink:0;margin-top:1px}
 .legal-t{font-size:14px;font-weight:500;color:var(--dark);margin-bottom:3px}
 .legal-d{font-size:12px;color:var(--muted);line-height:1.5}
@@ -226,14 +232,14 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 /* ── CTA FINAL ── */
 .cta-block{background:var(--dark);padding:3rem 1.25rem;text-align:center}
 .cta-inner{max-width:520px;margin:0 auto}
-.cta-title{font-family:'Playfair Display',serif;font-size:28px;color:#fff;margin-bottom:.75rem;line-height:1.2}
+.cta-title{font-family:'Cormorant Garamond',serif;font-size:28px;color:#fff;margin-bottom:.75rem;line-height:1.2}
 .cta-sub{font-size:14px;color:rgba(255,255,255,.6);margin-bottom:.5rem;line-height:1.6}
 .cta-name{font-size:15px;color:var(--gold);font-weight:500;margin-bottom:1.75rem}
 .cta-buttons{display:flex;flex-direction:column;gap:10px;max-width:320px;margin:0 auto}
-.btn-wa{display:flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#fff;padding:15px 24px;border-radius:12px;font-size:15px;font-weight:500;text-decoration:none;transition:all .2s;font-family:'DM Sans',sans-serif}
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#fff;padding:15px 24px;border-radius:12px;font-size:15px;font-weight:500;text-decoration:none;transition:all .2s;font-family:'IBM Plex Sans',sans-serif}
 .btn-wa:hover{background:#1da851;transform:translateY(-1px)}
 .btn-wa-icon{font-size:20px}
-.btn-call{display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:rgba(255,255,255,.75);padding:14px 24px;border-radius:12px;font-size:14px;border:1px solid rgba(255,255,255,.2);text-decoration:none;transition:all .2s;font-family:'DM Sans',sans-serif}
+.btn-call{display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:rgba(255,255,255,.75);padding:14px 24px;border-radius:12px;font-size:14px;border:1px solid rgba(255,255,255,.2);text-decoration:none;transition:all .2s;font-family:'IBM Plex Sans',sans-serif}
 .btn-call:hover{color:#fff;border-color:rgba(255,255,255,.5)}
 .beneficios-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:2rem;text-align:left}
 .ben-item{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px}
@@ -250,6 +256,8 @@ footer p{font-size:11px;color:rgba(255,255,255,.3);line-height:1.6}
 @keyframes scrollPulse{0%{opacity:0;transform:translateY(-10px)}50%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
 
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:200;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.wa-float:hover{background:#1da851}
 .reveal.visible{opacity:1;transform:none}
 </style>
 </head>
@@ -258,7 +266,7 @@ footer p{font-size:11px;color:rgba(255,255,255,.3);line-height:1.6}
 <!-- NAV -->
 <nav>
   <div class="nav-inner">
-    <div class="nav-logo serif">T<span>ö</span>ram</div>
+    <img class="nav-logo-img" src="data:image/png;base64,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" alt="TORAM">
     <div class="nav-links">
       <button class="nav-link active" onclick="navTo('hero')">Inicio</button>
       <button class="nav-link" onclick="navTo('video')">Video</button>
@@ -282,12 +290,12 @@ footer p{font-size:11px;color:rgba(255,255,255,.3);line-height:1.6}
     <p class="hero-sub">Toram es el complejo más ambicioso del norte de México — parque temático, residencial y plaza comercial en un solo destino. Por primera vez, cualquier persona puede ser parte de él desde $1,150,000 MXN.</p>
     <div class="hero-stats">
       <div class="hs"><div class="hs-n serif">$2,000M</div><div class="hs-l">valor total del proyecto construido</div></div>
-      <div class="hs"><div class="hs-n serif">34.16%</div><div class="hs-l">retorno anual proyectado 2030</div></div>
-      <div class="hs"><div class="hs-n serif">1,000</div><div class="hs-l">participaciones disponibles al público</div></div>
+      <div class="hs"><div class="hs-n serif">34.16%</div><div class="hs-l">retorno anual proyectado 2031</div></div>
+      <div class="hs"><div class="hs-n serif">1,000</div><div class="hs-l">participaciones al público</div></div>
       <div class="hs"><div class="hs-n serif">Oct 2027</div><div class="hs-l">apertura proyectada</div></div>
     </div>
     <div class="hero-cta">
-      <button class="btn-primary" onclick="navTo('contacto')">Quiero ser parte de Toram</button>
+      <a class="btn-primary" href="https://wa.me/526691393136?text=Hola%20Cristobal%20Rafael%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20participaciones%20de%20TORAM%20antes%20de%20la%20apertura." target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Quiero ser parte de Toram</a>
       <button class="btn-secondary" onclick="navTo('inversion')">Ver mi retorno proyectado</button>
     </div>
   </div>
@@ -302,15 +310,15 @@ footer p{font-size:11px;color:rgba(255,255,255,.3);line-height:1.6}
   <style>
     .cd-band{background:linear-gradient(135deg,#0e1a12 0%,#1a2e1e 55%,#0e1a12 100%);border-top:3px solid #b8922a;border-bottom:3px solid #b8922a;padding:2.5rem 1.25rem 2rem;text-align:center;color:#fff}
     .cd-kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#d4af5a;margin-bottom:.5rem}
-    .cd-title{font-family:'Playfair Display',serif;font-size:clamp(26px,6vw,36px);line-height:1.15;color:#fff;margin-bottom:.35rem}
+    .cd-title{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,6vw,36px);line-height:1.15;color:#fff;margin-bottom:.35rem}
     .cd-title em{color:#d4af5a;font-style:italic}
     .cd-sub{font-size:14px;color:rgba(255,255,255,.82);max-width:520px;margin:0 auto 1.5rem;line-height:1.55}
     .cd-grid{display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap;margin-bottom:1.5rem}
     .cd-cell{background:rgba(255,255,255,.06);border:1px solid rgba(184,146,42,.55);border-radius:14px;min-width:74px;padding:.85rem .5rem .7rem}
-    .cd-num{font-family:'Playfair Display',serif;font-size:clamp(30px,8vw,44px);line-height:1;color:#d4af5a}
+    .cd-num{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-size:clamp(30px,8vw,44px);line-height:1;color:#d4af5a}
     .cd-lab{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-top:.3rem}
     .cd-note{font-size:12px;color:rgba(255,255,255,.6);margin-bottom:1.25rem}
-    .cd-cta{display:inline-block;background:#b8922a;color:#fff;border:none;padding:14px 26px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:.02em;text-decoration:none}
+    .cd-cta{display:inline-block;background:#b8922a;color:#fff;border:none;padding:14px 26px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;font-family:'IBM Plex Sans',sans-serif;letter-spacing:.02em;text-decoration:none}
     .cd-cta:hover{background:#d4af5a}
   </style>
   <div class="cd-band">
@@ -383,7 +391,7 @@ footer p{font-size:11px;color:rgba(255,255,255,.3);line-height:1.6}
 <section id="porq" class="reveal">
   <div class="section-eyebrow">La oportunidad</div>
   <h2 class="section-title serif">Un negocio de dos mil millones. Al alcance de cualquiera.</h2>
-  <p class="section-body">Proyectos de esta escala — un complejo con parque temático, residencial y plaza comercial en un destino turístico de 4 millones de visitantes al año — normalmente solo están al alcance de grandes corporaciones o fondos de inversión institucionales. Toram rompe eso. Por primera vez, una participación en este activo está disponible para cualquier persona que quiera ser propietaria de algo extraordinario.</p>
+  <p class="section-body">Proyectos de esta escala — un complejo con parque temático, residencial y plaza comercial — normalmente solo están al alcance de grandes corporaciones o fondos de inversión institucionales. Toram rompe eso. Por primera vez, una participación en este activo está disponible para cualquier persona que quiera ser propietaria de algo extraordinario.</p>
 
   <div class="card">
     <div class="card-head"><div class="card-icon" aria-hidden="true">🏛</div><div class="card-title">Un complejo sin precedente en el norte de México</div></div>
@@ -391,8 +399,8 @@ footer p{font-size:11px;color:rgba(255,255,255,.3);line-height:1.6}
     <span class="pill pill-g">Único en su tipo en el norte de México</span>
   </div>
   <div class="card">
-    <div class="card-head"><div class="card-icon" aria-hidden="true">📈</div><div class="card-title">Mazatlán: el destino con mayor impulso turístico de México</div></div>
-    <div class="card-body">Más de 4 millones de visitantes al año. 21 nuevos proyectos hoteleros con inversión superior a 400 millones de euros. Top 2 en inversión turística, inmobiliaria y de negocios en todo México. El contexto donde nace Toram no podría ser más favorable — y eso es lo que hace que sus proyecciones sean creíbles.</div>
+    <div class="card-head"><div class="card-icon" aria-hidden="true">📈</div><div class="card-title">Mazatlán: un destino turístico consolidado</div></div>
+    <div class="card-body">Mazatlán recibe turismo todo el año por sus playas, su gastronomía y su cultura. Toram nace en ese contexto: un destino turístico consolidado que ahora suma un parque temático de clase mundial.</div>
     <span class="pill pill-gold">El destino correcto, en el momento correcto</span>
   </div>
   <div class="card">
@@ -409,7 +417,7 @@ footer p{font-size:11px;color:rgba(255,255,255,.3);line-height:1.6}
   <p class="section-body">Cada participación representa el 0.05% de los ingresos netos del complejo. Un porcentaje pequeño de algo enorme genera números que difícilmente encontrarás en otro vehículo de inversión al alcance de una persona.</p>
 
   <div class="roi-hero">
-    <div class="roi-label">Rendimiento mensual proyectado · 2030</div>
+    <div class="roi-label">Rendimiento mensual proyectado · 2031</div>
     <div class="roi-num serif" id="big-num">$32,734</div>
     <div class="roi-sub" id="big-sub">1 participación · 34.16% anual sobre inversión</div>
   </div>
@@ -419,42 +427,66 @@ footer p{font-size:11px;color:rgba(255,255,255,.3);line-height:1.6}
       <label class="slider-label" for="parts-range">Número de participaciones</label>
       <span class="slider-val" id="parts-label">1</span>
     </div>
-    <input type="range" id="parts-range" aria-label="Número de participaciones" min="1" max="10" value="1" step="1" oninput="calcROI(this.value)">
+    <input type="range" id="parts-range" aria-label="Número de participaciones" min="1" max="100" value="1" step="1" oninput="calcROI(this.value)">
     <div class="inv-total">Inversión total: <strong id="total-inv">$1,150,000 MXN</strong></div>
     <div class="inv-total" style="font-size:12px">Más $30,000 MXN de gastos administrativos por participación (pago único).</div>
+    <div class="inv-total">Contado, o 30% de enganche y el resto a 20 meses sin intereses.</div>
+    <div class="inv-total" id="unit-price-line" style="font-size:12px">$1,150,000 por participación × 1 = $1,150,000</div>
+    <a id="wa-sim" class="btn-wa" href="https://wa.me/526691393136?text=Hola%20Cristobal%2C%20vi%20que%201%20participaci%C3%B3n%20cuesta%20%241%2C150%2C000%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener" style="display:flex;margin-top:12px"><span class="btn-wa-icon" aria-hidden="true">📲</span> Escríbeme por WhatsApp</a>
   </div>
 
   <div class="roi-grid">
     <div class="roi-cell">
-      <div class="roi-year">2027 · Apertura oct.</div>
-      <div class="roi-val" id="r27">$14,235/mes</div>
-      <div class="roi-pct" id="p27">14.85% anual</div>
-    </div>
-    <div class="roi-cell">
-      <div class="roi-year">2028</div>
-      <div class="roi-val" id="r28">$18,790/mes</div>
-      <div class="roi-pct" id="p28">19.61% anual</div>
+      <div class="roi-year">2028 · Primer cobro</div>
+      <div class="roi-val" id="r28">$14,235/mes</div>
+      <div class="roi-pct" id="p28">14.85% anual</div>
     </div>
     <div class="roi-cell">
       <div class="roi-year">2029</div>
-      <div class="roi-val" id="r29">$24,803/mes</div>
-      <div class="roi-pct" id="p29">25.88% anual</div>
+      <div class="roi-val" id="r29">$18,790/mes</div>
+      <div class="roi-pct" id="p29">19.61% anual</div>
+    </div>
+    <div class="roi-cell">
+      <div class="roi-year">2030</div>
+      <div class="roi-val" id="r30">$24,803/mes</div>
+      <div class="roi-pct" id="p30">25.88% anual</div>
     </div>
     <div class="roi-cell featured">
-      <div class="roi-year f">2030 · Proyección</div>
-      <div class="roi-val" id="r30">$32,734/mes</div>
-      <div class="roi-pct" id="p30">34.16% anual</div>
+      <div class="roi-year f">2031 · Proyección</div>
+      <div class="roi-val" id="r31">$32,734/mes</div>
+      <div class="roi-pct" id="p31">34.16% anual</div>
     </div>
   </div>
 
   <div class="roi-note">
-    Proyección de rendimiento anual: 14.85% en 2027, 19.61% en 2028, 25.88% en 2029 y 34.16% en 2030. Son proyecciones basadas en el desempeño esperado del parque, no garantías: el rendimiento real depende de la operación y se refleja en estados financieros certificados. Toram es una inversión en un activo físico real, distinta a un instrumento de renta fija como los CETES. Proyecciones basadas en el 15% del turismo de Mazatlán (2022), con crecimiento del 20% anual de visitantes. Utilidad neta aproximada del 30% sobre ingresos totales (entradas + renta de locales + souvenirs). Pagos trimestrales.
+    Proyección de rendimiento anual: 14.85% en 2028, 19.61% en 2029, 25.88% en 2030 y 34.16% en 2031. Son proyecciones basadas en el desempeño esperado del parque, no garantías: el rendimiento real depende de la operación y se refleja en estados financieros certificados. Toram es una inversión en un activo físico real, distinta a un instrumento de renta fija como los CETES. Proyecciones basadas en el 15% del turismo de Mazatlán (2022), con crecimiento del 20% anual de visitantes. Utilidad neta aproximada del 30% sobre ingresos totales (entradas + renta de locales + souvenirs). Pagos trimestrales.
+  </div>
+
+  <div class="roi-note" style="background:var(--green-pale);border-color:#c8dcc8;color:#1a3d24">
+    <strong>Cuándo cobras.</strong> Los cobros para el socio son trimestrales. Ejemplo: el primer trimestre (octubre–diciembre 2027) se recibe en enero de 2028, y así sucesivamente cada trimestre. Los rendimientos se empiezan a cobrar solo cuando la participación ya está liquidada en su totalidad; si todavía estás pagando mensualidades, los cobros inician al terminar de pagar.
   </div>
 
   <div class="card" style="margin-top:1rem;border-left:3px solid var(--gold)">
     <div class="card-head"><div class="card-icon" aria-hidden="true">💎</div><div class="card-title">Ganas desde antes de que abra</div></div>
-    <div class="card-body">El precio de participación sube por bloques conforme avanza la comercialización. Bloque actual: $1,150,000. El siguiente arranca en $1,200,000. Eso significa que quien entra hoy puede capturar la plusvalía del bloque actual — sin que el parque haya abierto todavía. Es una inversión donde el activo puede subir de precio mientras se construye, y luego genera rendimiento cuando opera.</div>
-    <span class="pill pill-gold">Plusvalía antes de la apertura + rendimiento después</span>
+    <div class="card-body">El precio de participación sube por bloques conforme avanza la comercialización. Bloque actual: $1,150,000. El siguiente arranca en $1,200,000. Eso significa que quien entra hoy puede capturar el incremento de valor del bloque actual — sin que el parque haya abierto todavía. Es una inversión donde el activo puede subir de precio mientras se construye, y luego genera rendimiento cuando opera.</div>
+    <span class="pill pill-gold">Incremento de valor por bloques + rendimiento después</span>
+  </div>
+  <div style="margin-top:1.5rem">
+    <div class="section-eyebrow" style="margin-bottom:.5rem">Proyecciones · De dónde sale el rendimiento</div>
+    <h3 class="serif" style="font-size:22px;color:var(--dark);line-height:1.25;margin-bottom:.5rem">El rendimiento tiene origen: visitantes y entradas</h3>
+    <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:0">La proyección considera 20% más de personas entrando al parque por año y el costo de entrada subiendo con la inflación anual más 3%.</p>
+    <div class="retorno-wrap">
+      <table class="retorno-table">
+        <thead><tr><th>Año</th><th>Visitantes / día</th><th>Entrada</th><th>Ingreso anual por entradas</th><th>Adicionales (30%)</th><th>Total</th></tr></thead>
+        <tbody>
+          <tr><td>2028</td><td>1,600</td><td>$1,500</td><td>$876.0M</td><td>$262.8M</td><td>$1,138.8M</td></tr>
+          <tr><td>2029</td><td>1,920</td><td>$1,650</td><td>$1,156.3M</td><td>$346.9M</td><td>$1,503.2M</td></tr>
+          <tr><td>2030</td><td>2,304</td><td>$1,815</td><td>$1,526.3M</td><td>$457.9M</td><td>$1,984.2M</td></tr>
+          <tr><td>2031</td><td>2,765</td><td>$1,996</td><td>$2,014.4M</td><td>$604.3M</td><td>$2,618.7M</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:.75rem;line-height:1.55">Cifras en millones de pesos mexicanos. Proyección basada en el 15% del turismo de Mazatlán (2022). Los ingresos adicionales son renta de locales, souvenirs y experiencias. La utilidad neta aproximada es del 30% sobre los ingresos totales.</p>
   </div>
 </section>
 
@@ -462,7 +494,7 @@ footer p{font-size:11px;color:rgba(255,255,255,.3);line-height:1.6}
 <section id="parque" class="reveal">
   <div class="section-eyebrow">El complejo</div>
   <h2 class="section-title serif">No es un parque. Es un destino.</h2>
-  <p class="section-body">Toram combina lo que ningún otro proyecto en el norte de México tiene junto: la inspiración cultural de la civilización Totorame, la aventura de más de 15 atracciones únicas, cuatro torres residenciales y una plaza comercial — todo en 8 hectáreas sobre Av. Paseo del Pacífico, en la ciudad turística de mayor crecimiento en México.</p>
+  <p class="section-body">Toram combina lo que ningún otro proyecto en el norte de México tiene junto: la inspiración cultural de la civilización Totorame, la aventura de más de 15 atracciones únicas, cuatro torres residenciales y una plaza comercial — todo en 8 hectáreas sobre Av. Paseo del Pacífico, en Mazatlán, Sinaloa.</p>
 
   <div class="act-grid">
     <div class="act-item"><div class="act-emoji" aria-hidden="true">🪂</div><div class="act-label">Tirolesa</div></div>
@@ -484,7 +516,7 @@ footer p{font-size:11px;color:rgba(255,255,255,.3);line-height:1.6}
 
   <div class="card" style="margin-top:1rem">
     <div class="card-head"><div class="card-icon" aria-hidden="true">📍</div><div class="card-title">Ubicación que multiplica el valor</div></div>
-    <div class="card-body">Sobre Av. Paseo del Pacífico — el corredor de mayor desarrollo de Mazatlán. Un terreno de 50,000 m² valuado en $400,000,000 MXN en una ciudad que recibe 4 millones de turistas al año y está en el Top 2 de inversión en México. La ubicación no es un detalle — es parte fundamental del valor del activo.</div>
+    <div class="card-body">Sobre Av. Paseo del Pacífico, en Mazatlán. Un terreno de 50,000 m² valuado en $400,000,000 MXN. La ubicación no es un detalle — es parte fundamental del valor del activo.</div>
     <div style="margin-top:.75rem">
       <div class="loc-item"><div class="loc-dot"></div><div class="loc-name">Hospital General</div><div class="loc-dist">3 min</div></div>
       <div class="loc-item"><div class="loc-dot"></div><div class="loc-name">Plaza Galerías</div><div class="loc-dist">3 min</div></div>
@@ -681,7 +713,7 @@ footer p{font-size:11px;color:rgba(255,255,255,.3);line-height:1.6}
         <span class="faq-q">¿Puedo pagar en parcialidades o tiene que ser de contado?</span>
         <span class="faq-arrow">+</span>
       </button>
-      <div class="faq-body">Sí, el contrato contempla formas de pago con calendario de parcialidades, lo cual queda especificado en la carátula del contrato al momento de firmarlo. Si incurres en atraso en alguna parcialidad, se aplica un interés moratorio del 2.5% mensual sobre el monto vencido. Consulta con tu asesor para diseñar el esquema de pago que mejor se adapte a tu situación.</div>
+      <div class="faq-body">Sí, el contrato contempla formas de pago con calendario de parcialidades, lo cual queda especificado en la carátula del contrato al momento de firmarlo. Contado, o 30% de enganche y el resto a 20 meses sin intereses. Si incurres en atraso en alguna parcialidad, se aplica un interés moratorio del 2.5% mensual sobre el monto vencido. Consulta con tu asesor para diseñar el esquema de pago que mejor se adapte a tu situación.</div>
     </div>
 
     <div class="faq-item">
@@ -740,7 +772,7 @@ footer p{font-size:11px;color:rgba(255,255,255,.3);line-height:1.6}
       <div class="ben-item"><div class="ben-icon" aria-hidden="true">🏖</div><div class="ben-t">Club de Playa Toram</div><div class="ben-d">Membresía exclusiva a precio preferencial para socios</div></div>
     </div>
 
-    <div class="cta-title serif">Solo 1,000 participaciones al público. Consulta disponibilidad actual conmigo.</div>
+    <div class="cta-title serif">1,000 participaciones al público · más de 509 vendidas. Consulta disponibilidad actual conmigo.</div>
     <p class="cta-sub">Un activo de $2,000,000,000 MXN al alcance de cualquier persona. Las participaciones al público son limitadas.</p>
     <p class="cta-name">Cristobal Rafael · Asesor Comercial de TORAM · Mazatlán, Sinaloa</p>
     <div class="cta-buttons">
@@ -769,18 +801,33 @@ function navTo(id){
   window.scrollTo({top:top,behavior:'smooth'});
 }
 
-const b27=14235,b28=18790,b29=24803,b30=32734;
+/* Rendimiento mensual por participación, por año de cobro (2028–2031).
+   Montos del folleto oficial; los años son los de cobro (primer pago ene 2028). */
+const b28=14235,b29=18790,b30=24803,b31=32734;
+/* Precios por paquete — UNA sola tabla (la misma que la calculadora):
+   1: $1,150,000 · 3: $1,125,000 · 5: $1,075,000 · 10: $1,050,000 ·
+   25: $1,025,000 · 50: $1,000,000 · 100: $975,000 */
+var PART_PRICE={1:1150000,3:1125000,5:1075000,10:1050000,25:1025000,50:1000000,100:975000};
+function partUnitPrice(v){var tiers=[1,3,5,10,25,50,100],price=PART_PRICE[1];tiers.forEach(function(t){if(v>=t)price=PART_PRICE[t];});return price;}
 function fmt(n){return '$'+Math.round(n).toLocaleString('es-MX')}
 function calcROI(v){
   v=parseInt(v);
+  var unit=partUnitPrice(v),total=unit*v;
   document.getElementById('parts-label').textContent=v;
-  document.getElementById('total-inv').textContent='$'+(v*1150000).toLocaleString('es-MX')+' MXN';
-  document.getElementById('big-num').textContent=fmt(b30*v)+'/mes';
+  document.getElementById('total-inv').textContent='$'+total.toLocaleString('es-MX')+' MXN';
+  var up=document.getElementById('unit-price-line');
+  if(up)up.textContent=fmt(unit)+' por participación × '+v+' = '+fmt(total);
+  document.getElementById('big-num').textContent=fmt(b31*v)+'/mes';
   document.getElementById('big-sub').textContent=v+' participación'+(v>1?'es':'')+' · 34.16% anual sobre inversión';
-  document.getElementById('r27').textContent=fmt(b27*v)+'/mes';
   document.getElementById('r28').textContent=fmt(b28*v)+'/mes';
   document.getElementById('r29').textContent=fmt(b29*v)+'/mes';
   document.getElementById('r30').textContent=fmt(b30*v)+'/mes';
+  document.getElementById('r31').textContent=fmt(b31*v)+'/mes';
+  var wa=document.getElementById('wa-sim');
+  if(wa){
+    var msg='Hola Cristobal, vi que '+v+' participación'+(v>1?'es':'')+' '+(v>1?'cuestan':'cuesta')+' '+fmt(total)+' y quiero más información.';
+    wa.href='https://wa.me/526691393136?text='+encodeURIComponent(msg);
+  }
 }
 
 function toggleFaq(btn){
@@ -839,20 +886,20 @@ window.addEventListener('scroll',()=>{
   /* x / y en % sobre la imagen 1600x900. Descripciones verificadas en
      toramparque.com/atracciones/ salvo las indicadas en el PR. */
   var POIS=[
-    {name:'Tirolesa · Torre norte',cat:'aventura',icon:'⛰',x:21.6,y:7.6,desc:'Vuela sobre el paisaje de Mazatlán con vistas panorámicas del parque y la costa.'},
-    {name:'Ruta Razer',cat:'aventura',icon:'🚗',x:18.8,y:27.8,desc:'Una ruta emocionante y divertida a campo abierto, llena de sorpresas en cada tramo.'},
-    {name:'Caída de gravedad',cat:'aventura',icon:'⬇',x:21.3,y:40.9,desc:'Juego de caída libre para quienes buscan adrenalina pura, en medio de la selva del parque.'},
-    {name:'Playa artificial',cat:'agua',icon:'🏖',x:43.1,y:50.0,desc:'Club de playa privada artificial para que disfrutes con toda tu familia.'},
-    {name:'Río subterráneo',cat:'agua',icon:'〜',x:51.9,y:41.3,desc:'Un recorrido místico bajo tierra por los canales del parque.'},
-    {name:'Cenote',cat:'agua',icon:'💧',x:64.4,y:53.6,desc:'Un descenso a un entorno subterráneo lleno de calma y misterio, perfecto para desconectar.'},
-    {name:'Tirolesa · Torre este',cat:'aventura',icon:'⛰',x:72.4,y:52.2,desc:'Vuela sobre el paisaje de Mazatlán con vistas panorámicas del parque y la costa.'},
-    {name:'Museo en pirámide',cat:'cultura',icon:'🏛',x:69.9,y:66.4,desc:'La nación Totorame contada a través de tecnología, historia y ciencia.'},
-    {name:'Ruta de kayaks',cat:'agua',icon:'🛶',x:77.2,y:63.9,desc:'Un recorrido tranquilo en kayak por canales rodeados de naturaleza, ideal para disfrutar en familia.'},
-    {name:'Entrada principal',cat:'servicios',icon:'🚪',x:83.4,y:72.2,desc:'Acceso principal al parque, con estacionamiento, información y servicios para visitantes.'},
-    {name:'Torre 1',cat:'residencial',icon:'🏢',x:52.8,y:65.6,desc:'Torre residencial integrada al parque, con alberca y amenidades frente a las atracciones.'},
-    {name:'Torre 2',cat:'residencial',icon:'🏢',x:42.0,y:65.6,desc:'Torre residencial integrada al parque, con alberca y amenidades frente a las atracciones.'},
-    {name:'Torre 3',cat:'residencial',icon:'🏢',x:30.4,y:65.6,desc:'Torre residencial integrada al parque, con alberca y amenidades frente a las atracciones.'},
-    {name:'Torre 4',cat:'residencial',icon:'🏢',x:18.8,y:65.6,desc:'Torre residencial integrada al parque, con alberca y amenidades frente a las atracciones.'}
+    {name:'Tirolesa · Torre norte',cat:'aventura',icon:'⛰',x:22,y:7.5,desc:'Vuela sobre el paisaje de Mazatlán con vistas panorámicas del parque y la costa.'},
+    {name:'Ruta Razer',cat:'aventura',icon:'🚗',x:25.8,y:32.2,desc:'Una ruta emocionante y divertida a campo abierto, llena de sorpresas en cada tramo.'},
+    {name:'Caída de gravedad',cat:'aventura',icon:'⬇',x:21.2,y:41.3,desc:'Juego de caída libre para quienes buscan adrenalina pura, en medio de la selva del parque.'},
+    {name:'Playa artificial',cat:'agua',icon:'🏖',x:48,y:45,desc:'Club de playa privada artificial para que disfrutes con toda tu familia.'},
+    {name:'Río subterráneo',cat:'agua',icon:'〜',x:61,y:42,desc:'Un recorrido místico bajo tierra por los canales del parque.'},
+    {name:'Cenote',cat:'agua',icon:'💧',x:63.2,y:53.9,desc:'Un descenso a un entorno subterráneo lleno de calma y misterio, perfecto para desconectar.'},
+    {name:'Tirolesa · Torre este',cat:'aventura',icon:'⛰',x:70.6,y:32.8,desc:'Vuela sobre el paisaje de Mazatlán con vistas panorámicas del parque y la costa.'},
+    {name:'Museo en pirámide',cat:'cultura',icon:'🏛',x:70.2,y:66.2,desc:'La nación Totorame contada a través de tecnología, historia y ciencia.'},
+    {name:'Ruta de kayaks',cat:'agua',icon:'🛶',x:76.4,y:63.4,desc:'Un recorrido tranquilo en kayak por canales rodeados de naturaleza, ideal para disfrutar en familia.'},
+    {name:'Entrada principal',cat:'servicios',icon:'🚪',x:84.1,y:67.1,desc:'Acceso principal al parque, con estacionamiento, información y servicios para visitantes.'},
+    {name:'Torre 1',cat:'residencial',icon:'🏢',x:52.5,y:63.8,desc:'Torre residencial integrada al parque, con alberca y amenidades frente a las atracciones.'},
+    {name:'Torre 2',cat:'residencial',icon:'🏢',x:42,y:63.9,desc:'Torre residencial integrada al parque, con alberca y amenidades frente a las atracciones.'},
+    {name:'Torre 3',cat:'residencial',icon:'🏢',x:31.5,y:63.9,desc:'Torre residencial integrada al parque, con alberca y amenidades frente a las atracciones.'},
+    {name:'Torre 4',cat:'residencial',icon:'🏢',x:21.1,y:63.9,desc:'Torre residencial integrada al parque, con alberca y amenidades frente a las atracciones.'}
   ];
 
   var scale=1, tx=0, ty=0, filter='todo';
@@ -1057,5 +1104,6 @@ window.addEventListener('scroll',()=>{
   apply();
 })();
 </script>
+<a class="wa-float" href="https://wa.me/526691393136?text=Hola%20Cristobal%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20participaciones%20de%20TORAM." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">📲</a>
 </body>
 </html>
